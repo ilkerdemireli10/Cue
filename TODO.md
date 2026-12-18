@@ -17,8 +17,8 @@ Goal: Cue stays free and open source; people who want to support it can.
 - [ ] Mac build to TestFlight (needs a Mac variant of release.sh: scheme Cue, platform macOS).
 - [ ] Publish the repo on GitHub (MIT).
 - [x] Privacy policy written: PRIVACY.md, and docs/privacy.html for GitHub Pages.
-- [ ] Publish it: push to GitHub, turn on Pages (main branch, /docs folder), then paste
-      https://ilkerdemireli10.github.io/Cue/privacy.html into App Store Connect › App Privacy.
+- [x] Published: https://ilkerdemireli10.github.io/Cue/privacy.html (GitHub Pages, /docs).
+- [ ] Paste that URL into App Store Connect › App Privacy.
 - [ ] Mac: notarised build + App Store build; iPhone/iPad + Watch: TestFlight first.
 - [ ] Screenshots incl. iPhone Duo half-folded layout and the Watch remote.
 
