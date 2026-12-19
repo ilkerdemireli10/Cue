@@ -11,7 +11,7 @@ struct EditorView: View {
             TextField("Title", text: Binding(
                 get: { model.script(scriptID)?.title ?? "" },
                 set: { model.update(scriptID, title: $0) }),
-                prompt: Text(script?.displayTitle ?? "Untitled Script"))
+                prompt: Text(script?.displayTitle ?? String(localized: "Untitled Script")))
                 .textFieldStyle(.plain)
                 .font(.system(size: 26, weight: .bold))
                 .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 8)
@@ -63,7 +63,7 @@ struct EditorView: View {
 
     private func readingTime(_ s: Script) -> String {
         let secs = Int((s.readingMinutes() * 60).rounded())
-        if secs < 60 { return "about \(secs) sec read" }
-        return "about \(Int((Double(secs) / 60).rounded())) min read"
+        if secs < 60 { return String(localized: "about \(secs) sec read") }
+        return String(localized: "about \(Int((Double(secs) / 60).rounded())) min read")
     }
 }

@@ -32,7 +32,7 @@ struct MacRemoteScreen: View {
                     }
                 }
             }
-            .navigationTitle(link.isConnected ? (link.connectedName ?? "Mac") : "Control a Mac")
+            .navigationTitle(link.isConnected ? (link.connectedName ?? "Mac") : String(localized: "Control a Mac"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
@@ -57,9 +57,9 @@ struct RemoteDeck: View {
     var body: some View {
         VStack(spacing: 22) {
             VStack(spacing: 4) {
-                Text(state.title.isEmpty ? "No script open" : state.title).font(.title3.bold()).lineLimit(2)
+                Text(state.title.isEmpty ? String(localized: "No script open") : state.title).font(.title3.bold()).lineLimit(2)
                     .multilineTextAlignment(.center)
-                Text(state.voiceMode ? "Voice mode" : timeLeft(state.remainingSeconds))
+                Text(state.voiceMode ? String(localized: "Voice mode") : timeLeft(state.remainingSeconds))
                     .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
             }
             ProgressView(value: state.progress).tint(.orange)
@@ -112,7 +112,7 @@ struct RemoteDeck: View {
         .onChange(of: state.speed) { _, v in if !editingSpeed { speed = v } }
     }
 
-    private func big(_ symbol: String, _ label: String, _ size: CGFloat, _ action: @escaping () -> Void) -> some View {
+    private func big(_ symbol: String, _ label: LocalizedStringKey, _ size: CGFloat, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: size * 0.45, weight: .semibold)).frame(width: size, height: size)
         }

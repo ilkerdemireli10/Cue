@@ -60,9 +60,9 @@ final class VoiceTracker {
         var message: String? {
             switch self {
             case .idle: nil
-            case .starting: "Starting microphone…"
-            case .downloading: "Downloading speech model…"
-            case .listening: "Listening"
+            case .starting: String(localized: "Starting microphone…")
+            case .downloading: String(localized: "Downloading speech model…")
+            case .listening: String(localized: "Listening")
             case .denied(let m), .failed(let m): m
             }
         }
@@ -142,7 +142,7 @@ final class VoiceTracker {
         onStatus?(.starting)
         Task {
             guard await AVCaptureDevice.requestAccess(for: .audio) else {
-                return fail(gen, .denied("Microphone access is off for Cue. Turn it on in \(CameraRecorder.privacyPath("Microphone")).") )
+                return fail(gen, .denied(String(localized: "Microphone access is off for Cue. Turn it on in \(CameraRecorder.privacyPath(String(localized: "Microphone"))).")) )
             }
             guard self.isActive, gen == self.generation else { return }
             if #available(macOS 26.0, iOS 26.0, *), await startModern(gen) { return }
@@ -186,7 +186,7 @@ final class VoiceTracker {
         input.removeTap(onBus: 0)   // never two taps on one bus (that throws)
         let format = input.outputFormat(forBus: 0)
         guard format.sampleRate > 0 else {
-            fail(gen, .failed("No microphone found."))
+            fail(gen, .failed(String(localized: "No microphone found.")))
             return nil
         }
         input.installTap(onBus: 0, bufferSize: 2048, format: format, block: Self.makeTap(sink))
@@ -195,7 +195,7 @@ final class VoiceTracker {
             try audio.start()
         } catch {
             input.removeTap(onBus: 0)
-            fail(gen, .failed("Couldn't start the microphone: \(error.localizedDescription)"))
+            fail(gen, .failed(String(localized: "Couldn't start the microphone: \(error.localizedDescription)")))
             return nil
         }
         return format
@@ -291,12 +291,12 @@ final class VoiceTracker {
             SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0) }
         }
         guard speech == .authorized else {
-            return fail(gen, .denied("Speech recognition is off for Cue. Turn it on in \(CameraRecorder.privacyPath("Speech Recognition"))."))
+            return fail(gen, .denied(String(localized: "Speech recognition is off for Cue. Turn it on in \(CameraRecorder.privacyPath(String(localized: "Speech Recognition"))).")))
         }
         guard isActive, gen == generation else { return }
         let rec = SFSpeechRecognizer(locale: Locale(identifier: localeID)) ?? SFSpeechRecognizer()
         guard let rec, rec.isAvailable else {
-            return fail(gen, .failed("Speech recognition isn't available for this language right now."))
+            return fail(gen, .failed(String(localized: "Speech recognition isn't available for this language right now.")))
         }
         recognizer = rec
         guard startMicrophone(gen) != nil else { return }
@@ -348,7 +348,7 @@ final class VoiceTracker {
             legacyFailures += 1
             if legacyFailures >= 3 {
                 // Don't loop forever pretending to listen (offline, dictation off, …).
-                return fail(generation, .failed("Voice scroll stopped: speech recognition isn't working right now. Check your internet connection, or use Scroll mode."))
+                return fail(generation, .failed(String(localized: "Voice scroll stopped: speech recognition isn't working right now. Check your internet connection, or use Scroll mode.")))
             }
         }
         if isFinal {

@@ -154,7 +154,7 @@ struct EditorScreen: View {
         VStack(spacing: 0) {
             TextField("Title", text: Binding(get: { model.script(scriptID)?.title ?? "" },
                                              set: { model.update(scriptID, title: $0) }),
-                      prompt: Text(script?.displayTitle ?? "Untitled Script"))
+                      prompt: Text(script?.displayTitle ?? String(localized: "Untitled Script")))
                 .font(.title2.bold())
                 .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 6)
             TextEditor(text: Binding(get: { model.script(scriptID)?.body ?? "" },
@@ -200,6 +200,6 @@ struct EditorScreen: View {
 
     private func readingTime(_ s: Script) -> String {
         let secs = Int((s.readingMinutes() * 60).rounded())
-        return secs < 60 ? "about \(secs) sec" : "about \(Int((Double(secs) / 60).rounded())) min"
+        return secs < 60 ? String(localized: "about \(secs) sec") : String(localized: "about \(Int((Double(secs) / 60).rounded())) min")
     }
 }

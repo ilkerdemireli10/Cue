@@ -17,6 +17,7 @@
 		1F91218A6164FAE47637A265 /* VoiceLanguages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6E3CD73BCB22527257A6FB /* VoiceLanguages.swift */; };
 		226B1FEFAA93CD12C6994387 /* PeerLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE134DFA33D5A13770071FF /* PeerLink.swift */; };
 		25F8DA2124948D74AFC70F2A /* PrompterStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A16B459F294D2013A89C9D9 /* PrompterStage.swift */; };
+		29E238C153150E57CEFAF502 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3BC10E0C03418DF00458AFB /* Localizable.xcstrings */; };
 		2D91860E06E6CD3054111C6D /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F17515B2F1DAE72BAACBCA /* EditorView.swift */; };
 		314E44B29D7BCF2D2E764C26 /* VoiceLanguages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6E3CD73BCB22527257A6FB /* VoiceLanguages.swift */; };
 		31D25DA132AAEAA47C98A99D /* PrompterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9EC24463A5E8AE6E8B6A543 /* PrompterEngine.swift */; };
@@ -33,6 +34,7 @@
 		61B822C8B3D149394CE4C063 /* CueWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160D8062ACBF25E376A029EE /* CueWatchApp.swift */; };
 		653A80A28EC35D991DCAE2B5 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE88EFDF7884D75B97619D30 /* Platform.swift */; };
 		6CB64C15E4C1181C3C451ADE /* CueWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7DE4A7B8B6028C77F259D034 /* CueWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6CECB4BD90D506971E0BDF25 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3BC10E0C03418DF00458AFB /* Localizable.xcstrings */; };
 		6FAFB31081C0627EEC8BBB0A /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8ECF984CB217D47A8490C4F /* CameraPreview.swift */; };
 		727C1D6B193E9C0D67E12B62 /* ExternalWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67E7A062BFB567AC4228C51 /* ExternalWindowView.swift */; };
 		733BA1A5891300EAA7DDF853 /* LibraryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DC9CDB9BD91EF9BDC3E120 /* LibraryScreen.swift */; };
@@ -41,13 +43,17 @@
 		7DA8144FD1CB984D53BD3CD8 /* WindowConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D85E5552F5E1D42DC377BCF7 /* WindowConfigurator.swift */; };
 		82189011FD9B5181F9385C74 /* PeerLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE134DFA33D5A13770071FF /* PeerLink.swift */; };
 		83370BC5B074CC86959D4FCB /* Script.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB01E71E0F10B992ECD14B62 /* Script.swift */; };
+		840ABC91B973B2556133EC51 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D6669B6F2223863601D1F0D9 /* InfoPlist.xcstrings */; };
 		8C278C96EE2C0F6030DF3CA7 /* PrompterWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9585C857DF7EA8891F1569D1 /* PrompterWindowView.swift */; };
+		8D1B5848F7E148F93755806D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D6669B6F2223863601D1F0D9 /* InfoPlist.xcstrings */; };
+		8E2FFB8AA261B8F5BA3F5E7C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D6669B6F2223863601D1F0D9 /* InfoPlist.xcstrings */; };
 		98151CEEDC0373BF978F5EA1 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6971B09D6A9B27D7BAEB484 /* Onboarding.swift */; };
 		9909A90FDBE8594AF45CED74 /* PrompterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9EC24463A5E8AE6E8B6A543 /* PrompterEngine.swift */; };
 		9C10AA33AF20B39C3D5A1145 /* ControlBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A726F018A34F1410981151 /* ControlBar.swift */; };
 		A02B1A2C06F4F72CC9F5B9A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D435D95A7D939722C531020C /* Assets.xcassets */; };
 		A2E0010BD60DDBDD2478980F /* PrompterScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B26C72D1B6D4341020F3FDA /* PrompterScreen.swift */; };
 		AB7599E14747AE600C0F02E1 /* RemoteHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39B0D5CDA5DAF04F7E6B4044 /* RemoteHost.swift */; };
+		AC5727614D5B4BB99260CEDD /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C3BC10E0C03418DF00458AFB /* Localizable.xcstrings */; };
 		B363ACBCE3A96BEDBECBF464 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 781705370624175DFEEA6947 /* PrivacyInfo.xcprivacy */; };
 		B8B5B860310BC3F04D435CBD /* CueMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9DA56593F46CFCF17E4146 /* CueMobileApp.swift */; };
 		B8D86D8D7420A6D3004D4B88 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F03D568FCE24BF9C895A2E /* Controls.swift */; };
@@ -125,10 +131,12 @@
 		AFBF19384647F2C1A2AB4DB8 /* CueMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CueMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA55718E9926AF78ED705810 /* PrompterCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompterCanvas.swift; sourceTree = "<group>"; };
 		BB0C23D8ACE4E54DF38B475E /* VoiceTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTracker.swift; sourceTree = "<group>"; };
+		C3BC10E0C03418DF00458AFB /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		C67E7A062BFB567AC4228C51 /* ExternalWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalWindowView.swift; sourceTree = "<group>"; };
 		C6971B09D6A9B27D7BAEB484 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		C8ECF984CB217D47A8490C4F /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		D435D95A7D939722C531020C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D6669B6F2223863601D1F0D9 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		D85E5552F5E1D42DC377BCF7 /* WindowConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowConfigurator.swift; sourceTree = "<group>"; };
 		DDE8A3A441838DE3DB99AA2E /* CameraRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRecorder.swift; sourceTree = "<group>"; };
 		E6F08A49B98650AEE50741AD /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
@@ -226,6 +234,15 @@
 			path = Mac;
 			sourceTree = "<group>";
 		};
+		C53AD5A67A01BB11C7BD6989 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				D6669B6F2223863601D1F0D9 /* InfoPlist.xcstrings */,
+				C3BC10E0C03418DF00458AFB /* Localizable.xcstrings */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
 		D0E80EB1A52CBB098F42AC3C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -248,6 +265,7 @@
 		DA76B9F434C778093A75016B = {
 			isa = PBXGroup;
 			children = (
+				C53AD5A67A01BB11C7BD6989 /* Localization */,
 				D0E80EB1A52CBB098F42AC3C /* Resources */,
 				2BD270CA10F4BAD00CCD4347 /* Sources */,
 				E6D10E312EDAF607F2E3A096 /* WatchResources */,
@@ -351,7 +369,14 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
+				de,
 				en,
+				es,
+				fr,
+				it,
+				"pt-BR",
+				tr,
 			);
 			mainGroup = DA76B9F434C778093A75016B;
 			minimizedProjectReferenceProxies = 1;
@@ -373,6 +398,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				E85A34220F99A42A8B793D5A /* Assets.xcassets in Resources */,
+				8D1B5848F7E148F93755806D /* InfoPlist.xcstrings in Resources */,
+				AC5727614D5B4BB99260CEDD /* Localizable.xcstrings in Resources */,
 				BEA45A39264D31D3C6FFC39C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -382,6 +409,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A02B1A2C06F4F72CC9F5B9A8 /* Assets.xcassets in Resources */,
+				840ABC91B973B2556133EC51 /* InfoPlist.xcstrings in Resources */,
+				29E238C153150E57CEFAF502 /* Localizable.xcstrings in Resources */,
 				B363ACBCE3A96BEDBECBF464 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -391,6 +420,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0BFDB90D444C7DE9DAC0AA9C /* Assets.xcassets in Resources */,
+				8E2FFB8AA261B8F5BA3F5E7C /* InfoPlist.xcstrings in Resources */,
+				6CECB4BD90D506971E0BDF25 /* Localizable.xcstrings in Resources */,
 				E10ED658E916119E72252C8A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -494,7 +525,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Cue shows your camera behind the script and records videos of you reading.";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue finds the Cue app on your Mac so this iPhone and your Apple Watch can control it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Cue listens to your voice so the script can follow along as you read, and records audio with your videos.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cue saves the videos you record to your photo library.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Voice scroll turns your speech into words so Cue can keep your place in the script.";
@@ -507,9 +538,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue;
 				PRODUCT_NAME = Cue;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -527,16 +560,18 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Cue shows your camera behind the script and records videos of you reading.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "MIT License";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue lets your iPhone and Apple Watch control the prompter on this Mac.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Cue listens to your voice so the script can follow along as you read, and records audio with your videos.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Voice scroll turns your speech into words so Cue can keep your place in the script.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue;
 				PRODUCT_NAME = Cue;
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -614,16 +649,18 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Cue shows your camera behind the script and records videos of you reading.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "MIT License";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue lets your iPhone and Apple Watch control the prompter on this Mac.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Cue listens to your voice so the script can follow along as you read, and records audio with your videos.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Voice scroll turns your speech into words so Cue can keep your place in the script.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue;
 				PRODUCT_NAME = Cue;
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
 		};
@@ -635,10 +672,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Cue;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.demireli.cue;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue.watchkitapp;
 				PRODUCT_NAME = Cue;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Debug;
@@ -655,7 +694,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Cue shows your camera behind the script and records videos of you reading.";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue finds the Cue app on your Mac so this iPhone and your Apple Watch can control it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Cue listens to your voice so the script can follow along as you read, and records audio with your videos.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cue saves the videos you record to your photo library.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Voice scroll turns your speech into words so Cue can keep your place in the script.";
@@ -668,9 +707,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue;
 				PRODUCT_NAME = Cue;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -683,10 +724,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Cue;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.demireli.cue;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.demireli.cue.watchkitapp;
 				PRODUCT_NAME = Cue;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Release;

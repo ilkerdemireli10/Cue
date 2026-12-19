@@ -132,7 +132,7 @@ struct OnboardingView: View {
         ScrollView {
             VStack(spacing: 8) {
                 if includeNone {
-                    row(title: "No, just \(VoiceLanguage.find(primary)?.name ?? "one language")", subtitle: nil,
+                    row(title: String(localized: "No, just \(VoiceLanguage.find(primary)?.name ?? String(localized: "one language"))"), subtitle: nil,
                         selected: selection.wrappedValue.isEmpty) { selection.wrappedValue = "" }
                 }
                 ForEach(VoiceLanguage.all.filter { $0.id != excluding }) { lang in
@@ -166,13 +166,13 @@ struct OnboardingView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func feature(_ symbol: String, _ text: String) -> some View {
+    private func feature(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         Label { Text(text).font(.title3) } icon: {
             Image(systemName: symbol).foregroundStyle(.orange).frame(width: 30)
         }
     }
 
-    private func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
+    private func primaryButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
         }

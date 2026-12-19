@@ -56,7 +56,7 @@ struct WatchRemoteView: View {
                 .tint(.orange)
                 .disabled(!link.reachable)
             }
-            if let err = link.lastError ?? (link.reachable ? nil : "Open Cue on your iPhone") {
+            if let err = link.lastError ?? (link.reachable ? nil : String(localized: "Open Cue on your iPhone")) {
                 Text(err).font(.footnote).foregroundStyle(.yellow).multilineTextAlignment(.center)
             }
         }
@@ -105,13 +105,13 @@ struct WatchRemoteView: View {
                 Button { tap(); link.send(.toggleMode) } label: {
                     Label(st.voiceMode ? "Switch to scroll" : "Switch to voice", systemImage: st.voiceMode ? "arrow.down.to.line" : "mic")
                 }
-                Text(st.deviceName.isEmpty ? "" : "Controlling \(st.deviceName)").font(.caption2).foregroundStyle(.secondary)
+                Text(st.deviceName.isEmpty ? "" : String(localized: "Controlling \(st.deviceName)")).font(.caption2).foregroundStyle(.secondary)
             }
         }
         .disabled(!st.prompterOpen)
     }
 
-    private func smallButton(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+    private func smallButton(_ symbol: String, _ label: LocalizedStringKey, _ action: @escaping () -> Void) -> some View {
         Button { tap(); action() } label: {
             Image(systemName: symbol).font(.system(size: 18, weight: .semibold)).frame(width: 40, height: 40)
         }
@@ -124,7 +124,8 @@ struct WatchRemoteView: View {
 
     private func timeLeftShort(_ secs: Double) -> String {
         let s = max(0, Int(secs.rounded()))
-        return String(format: "%d:%02d left", s / 60, s % 60)
+        let clock = String(format: "%d:%02d", s / 60, s % 60)
+        return String(localized: "\(clock) left")
     }
 }
 

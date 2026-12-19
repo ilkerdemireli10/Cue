@@ -58,7 +58,7 @@ struct SettingsSheet: View {
                     Toggle("Reading guide (arrow)", isOn: $model.settings.showGuide)
                     if model.settings.showGuide {
                         LabeledSliderRow(title: "Guide position", value: $model.settings.guidePosition,
-                                         range: 0.1...0.7, step: 0.01) { "\(Int($0 * 100))% down" }
+                                         range: 0.1...0.7, step: 0.01) { String(localized: "\(Int($0 * 100))% down") }
                         Toggle("Fade text away from the guide", isOn: $model.settings.fadeEdges)
                     }
                 }
@@ -127,7 +127,7 @@ struct SettingsSheet: View {
 }
 
 struct LabeledSliderRow: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var value: Double
     let range: ClosedRange<Double>
     var step: Double

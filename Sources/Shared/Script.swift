@@ -17,13 +17,13 @@ struct Script: Identifiable, Codable, Hashable {
         if !t.isEmpty { return t }
         let first = body.split(whereSeparator: \.isNewline).first.map(String.init) ?? ""
         let trimmed = first.trimmingCharacters(in: .whitespaces)
-        return trimmed.isEmpty ? "Untitled Script" : String(trimmed.prefix(60))
+        return trimmed.isEmpty ? String(localized: "Untitled Script") : String(trimmed.prefix(60))
     }
 
     var preview: String {
         let flat = body.replacingOccurrences(of: "\n", with: " ")
             .trimmingCharacters(in: .whitespaces)
-        return flat.isEmpty ? "No text yet" : String(flat.prefix(120))
+        return flat.isEmpty ? String(localized: "No text yet") : String(flat.prefix(120))
     }
 
     /// Minutes to read aloud at a typical speaking pace.

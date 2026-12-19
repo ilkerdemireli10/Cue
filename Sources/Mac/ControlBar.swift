@@ -50,7 +50,7 @@ struct ControlBar: View {
                         barButton("minus", "Slower (↓)") { model.settings.speed = max(0.5, s.speed - 0.5) }
                         VStack(spacing: 0) {
                             Text(String(format: "%.1f", s.speed)).font(.callout.monospacedDigit().weight(.semibold))
-                            Text("SPEED").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary)
+                            Text("SPEED").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary).lineLimit(1).fixedSize()
                         }
                         .frame(width: 38)
                         barButton("plus", "Faster (↑)") { model.settings.speed = min(20, s.speed + 0.5) }
@@ -126,7 +126,7 @@ struct ControlBar: View {
         .accessibilityLabel("Progress \(Int(p * 100)) percent")
     }
 
-    private func barButton(_ symbol: String, _ help: String, action: @escaping () -> Void) -> some View {
+    private func barButton(_ symbol: String, _ help: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).frame(width: 30, height: 30)
         }
@@ -137,7 +137,7 @@ struct ControlBar: View {
     }
 
     /// Toggle state shown by a filled symbol and a box outline, never by colour alone.
-    private func toggleButton(on: Bool, _ symbol: String, _ help: String, action: @escaping () -> Void) -> some View {
+    private func toggleButton(on: Bool, _ symbol: String, _ help: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).frame(width: 30, height: 30)
                 .background(RoundedRectangle(cornerRadius: 7).fill(on ? Color.white.opacity(0.22) : .clear))
@@ -175,7 +175,8 @@ struct ControlBar: View {
 
     private func timeLeft(_ secs: Double) -> String {
         let s = max(0, Int(secs.rounded()))
-        return String(format: "%d:%02d left", s / 60, s % 60)
+        let clock = String(format: "%d:%02d", s / 60, s % 60)
+        return String(localized: "\(clock) left")
     }
 }
 
@@ -198,7 +199,7 @@ struct TextQuickSettings: View {
 }
 
 struct LabeledSlider: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var value: Double
     let range: ClosedRange<Double>
     var step: Double = 0

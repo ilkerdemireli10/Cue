@@ -12,12 +12,8 @@ struct CompactControls: View {
         VStack(spacing: 10) {
             ProgressLine(progress: e.progress)
             HStack(spacing: 6) {
-                Picker("Mode", selection: $model.settings.mode) {
-                    ForEach(ScrollMode.allCases) { Text($0.label).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 128)
-                .tourAnchor(.mode)
+                ModeSwitch(mode: $model.settings.mode)
+                    .tourAnchor(.mode)
                 Spacer(minLength: 0)
                 RoundIcon("gobackward", "Back a few lines") { e.jump(lines: -3) }
                 PlayButton(size: 52).tourAnchor(.play)
@@ -86,7 +82,7 @@ struct ControlDeck: View {
 
             ProgressLine(progress: e.progress)
             HStack {
-                Text(s.mode == .scroll ? timeLeft(e.remainingSeconds) : "Voice mode")
+                Text(s.mode == .scroll ? timeLeft(e.remainingSeconds) : String(localized: "Voice mode"))
                 Spacer()
                 Text("\(Int(e.progress * 100))%")
             }
@@ -166,10 +162,10 @@ struct PlayButton: View {
 
 struct RoundIcon: View {
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     var size: CGFloat = 40
     let action: () -> Void
-    init(_ symbol: String, _ label: String, size: CGFloat = 40, action: @escaping () -> Void) {
+    init(_ symbol: String, _ label: LocalizedStringKey, size: CGFloat = 40, action: @escaping () -> Void) {
         self.symbol = symbol; self.label = label; self.size = size; self.action = action
     }
     var body: some View {
@@ -187,10 +183,10 @@ struct RoundIcon: View {
 struct ToggleIcon: View {
     let on: Bool
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     var size: CGFloat = 40
     let action: () -> Void
-    init(on: Bool, _ symbol: String, _ label: String, size: CGFloat = 40, action: @escaping () -> Void) {
+    init(on: Bool, _ symbol: String, _ label: LocalizedStringKey, size: CGFloat = 40, action: @escaping () -> Void) {
         self.on = on; self.symbol = symbol; self.label = label; self.size = size; self.action = action
     }
     var body: some View {
@@ -259,7 +255,7 @@ struct SpeedStepper: View {
             RoundIcon("minus", "Slower", size: 34) { model.settings.speed = max(0.5, s.speed - 0.5) }
             VStack(spacing: 0) {
                 Text(String(format: "%.1f", s.speed)).font(.callout.monospacedDigit().weight(.semibold))
-                Text("SPEED").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary)
+                Text("SPEED").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary).lineLimit(1).fixedSize()
             }
             .frame(width: 36)
             .accessibilityElement(children: .combine)
@@ -316,5 +312,34 @@ struct ProgressLine: View {
 
 func timeLeft(_ secs: Double) -> String {
     let s = max(0, Int(secs.rounded()))
-    return String(format: "%d:%02d left", s / 60, s % 60)
+    let clock = String(format: "%d:%02d", s / 60, s % 60)
+    return String(localized: "\(clock) left")
+}
+
+/// Scroll / Voice switch that sizes each half to its word, so longer translations fit.
+/// The chosen mode is bold on a filled capsule — not colour alone.
+struct ModeSwitch: View {
+    @Binding var mode: ScrollMode
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(ScrollMode.allCases) { m in
+                let on = m == mode
+                Button { mode = m } label: {
+                    Text(m.label)
+                        .font(.subheadline.weight(on ? .bold : .regular))
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(Capsule().fill(on ? Color.white.opacity(0.25) : .clear))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(2)
+        .background(Capsule().fill(Color.white.opacity(0.08)))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Mode")
+    }
 }

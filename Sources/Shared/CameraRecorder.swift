@@ -71,14 +71,14 @@ final class CameraRecorder: NSObject {
         let gen = sessionGen
         Task {
             guard await AVCaptureDevice.requestAccess(for: .video) else {
-                state = .failed("Camera access is off for Cue. Turn it on in \(Self.privacyPath("Camera")).")
+                state = .failed(String(localized: "Camera access is off for Cue. Turn it on in \(Self.privacyPath(String(localized: "Camera")))."))
                 return
             }
             let micOK = await AVCaptureDevice.requestAccess(for: .audio)
             guard gen == sessionGen else { return }   // turned off while the permission prompt was up
             refreshCameras()
             guard let device = selectedDevice else {
-                state = .failed("No camera found.")
+                state = .failed(String(localized: "No camera found."))
                 return
             }
             #if os(iOS)
@@ -103,9 +103,9 @@ final class CameraRecorder: NSObject {
             }
             switch result {
             case .failure(let error):
-                state = .failed("Couldn't start the camera: \(error.localizedDescription)")
+                state = .failed(String(localized: "Couldn't start the camera: \(error.localizedDescription)"))
             case .success:
-                state = session.isRunning ? .ready : .failed("The camera didn't start.")
+                state = session.isRunning ? .ready : .failed(String(localized: "The camera didn't start."))
             }
         }
     }
@@ -176,7 +176,7 @@ final class CameraRecorder: NSObject {
         guard state == .ready else { return }
         let url: URL
         do { url = try Self.newMovieURL() } catch {
-            state = .failed("Couldn't create the recordings folder: \(error.localizedDescription)")
+            state = .failed(String(localized: "Couldn't create the recordings folder: \(error.localizedDescription)"))
             return
         }
         if let conn = output.connection(with: .video) {
@@ -235,9 +235,9 @@ final class CameraRecorder: NSObject {
 
     static func privacyPath(_ item: String) -> String {
         #if os(macOS)
-        "System Settings › Privacy & Security › \(item)"
+        String(localized: "System Settings › Privacy & Security › \(item)")
         #else
-        "Settings › Apps › Cue"
+        String(localized: "Settings › Apps › Cue")
         #endif
     }
 
@@ -245,11 +245,11 @@ final class CameraRecorder: NSObject {
         recordingStarted = nil
         let ok = error == nil || ((error as NSError?)?.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool ?? false)
         if ok { lastSavedURL = url }
-        if state == .recording { state = ok ? .ready : .failed("Recording failed: \(error?.localizedDescription ?? "")") }
+        if state == .recording { state = ok ? .ready : .failed(String(localized: "Recording failed: \(error?.localizedDescription ?? "")")) }
         #if os(iOS)
         if ok { saveToPhotos(url) }
         #else
-        if ok { lastSaveMessage = "Saved to Movies › Cue" }
+        if ok { lastSaveMessage = String(localized: "Saved to Movies › Cue") }
         #endif
     }
 
@@ -258,16 +258,16 @@ final class CameraRecorder: NSObject {
         Task {
             let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
             guard status == .authorized || status == .limited else {
-                lastSaveMessage = "Saved in Files › Cue › Recordings (Photos access is off)"
+                lastSaveMessage = String(localized: "Saved in Files › Cue › Recordings (Photos access is off)")
                 return
             }
             do {
                 try await PHPhotoLibrary.shared().performChanges {
                     PHAssetCreationRequest.creationRequestForAssetFromVideo(atFileURL: url)
                 }
-                lastSaveMessage = "Saved to Photos"
+                lastSaveMessage = String(localized: "Saved to Photos")
             } catch {
-                lastSaveMessage = "Saved in Files › Cue › Recordings"
+                lastSaveMessage = String(localized: "Saved in Files › Cue › Recordings")
             }
         }
     }

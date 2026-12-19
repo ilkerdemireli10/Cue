@@ -44,10 +44,10 @@ final class RemoteHost {
         if token.count >= 16, approvedTokens.contains(token) { decide(true); return }
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Let “\(name)” control Cue?"
-        alert.informativeText = "It can play, pause and change your prompter, and start a recording when the camera is on."
-        alert.addButton(withTitle: "Allow")
-        alert.addButton(withTitle: "Don’t Allow")
+        alert.messageText = String(localized: "Let “\(name)” control Cue?")
+        alert.informativeText = String(localized: "It can play, pause and change your prompter, and start a recording when the camera is on.")
+        alert.addButton(withTitle: String(localized: "Allow"))
+        alert.addButton(withTitle: String(localized: "Don’t Allow"))
         let allowed = alert.runModal() == .alertFirstButtonReturn
         if allowed && token.count >= 16 { approvedTokens.insert(token) }
         decide(allowed)

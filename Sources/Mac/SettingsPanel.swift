@@ -5,12 +5,6 @@ struct SettingsPanel: View {
     @Environment(RemoteHost.self) private var remote
     var onClose: () -> Void
 
-    private static let voiceLanguages: [(id: String, name: String)] = [
-        ("en-US", "English (US)"), ("en-GB", "English (UK)"), ("tr-TR", "Turkish"),
-        ("es-ES", "Spanish"), ("fr-FR", "French"), ("de-DE", "German"),
-        ("ar-SA", "Arabic"), ("it-IT", "Italian"), ("pt-BR", "Portuguese (Brazil)"),
-    ]
-
     var body: some View {
         @Bindable var model = model
         let camera = model.camera
@@ -89,7 +83,7 @@ struct SettingsPanel: View {
                     Toggle("Reading guide (arrow)", isOn: $model.settings.showGuide)
                     if model.settings.showGuide {
                         LabeledSlider(title: "Guide position", value: $model.settings.guidePosition,
-                                      range: 0.1...0.7, step: 0.01, format: { "\(Int($0 * 100))% down" })
+                                      range: 0.1...0.7, step: 0.01, format: { String(localized: "\(Int($0 * 100))% down") })
                         Toggle("Fade text away from the guide", isOn: $model.settings.fadeEdges)
                     }
                 }
@@ -173,7 +167,7 @@ struct SettingsPanel: View {
                 set: { model.settings[keyPath: kp] = RGBA($0) })
     }
 
-    private func shortcut(_ key: String, _ what: String) -> some View {
+    private func shortcut(_ key: String, _ what: LocalizedStringKey) -> some View {
         HStack {
             Text(key).font(.callout.monospaced().weight(.semibold))
                 .padding(.horizontal, 6).padding(.vertical, 2)

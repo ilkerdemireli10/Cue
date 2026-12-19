@@ -24,7 +24,7 @@ final class WatchLink: NSObject {
     func send(_ command: RemoteCommand, value: Double? = nil) {
         guard let session, let data = RemoteCodec.encode(RemoteMessage(command: command, value: value)) else { return }
         guard session.isReachable else {
-            lastError = "Open Cue on your iPhone"
+            lastError = String(localized: "Open Cue on your iPhone")
             return
         }
         lastError = nil
@@ -32,7 +32,7 @@ final class WatchLink: NSObject {
             let st = RemoteCodec.decode(RemoteState.self, reply["state"] as? Data)
             Task { @MainActor in if let st { self.state = st } }
         }, errorHandler: { error in
-            Task { @MainActor in self.lastError = "iPhone didn't answer" }
+            Task { @MainActor in self.lastError = String(localized: "iPhone didn't answer") }
         })
     }
 

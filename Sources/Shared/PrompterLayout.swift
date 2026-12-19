@@ -49,11 +49,24 @@ final class PrompterLayout {
     var containerWidth: CGFloat { container.size.width }
     var isEmpty: Bool { storage.length == 0 }
 
+    /// Direction of the script itself, from its first letter that has one (Arabic, Hebrew, Persian … are right-to-left).
+    static func isRightToLeft(_ text: String) -> Bool {
+        for scalar in text.unicodeScalars where scalar.properties.isAlphabetic {
+            switch scalar.value {
+            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF: return true
+            default: return false
+            }
+        }
+        return false
+    }
+
     func configure(text rawText: String, settings: PrompterSettings, layoutWidth: CGFloat) {
         let text = rawText.trimmingCharacters(in: .whitespacesAndNewlines)
         font = Self.makeFont(settings)
         let para = NSMutableParagraphStyle()
-        para.alignment = settings.alignment == .center ? .center : .left
+        // "Left" means the start of the line, so Arabic scripts line up on the right, whatever the app's language.
+        para.baseWritingDirection = Self.isRightToLeft(text) ? .rightToLeft : .leftToRight
+        para.alignment = settings.alignment == .center ? .center : .natural
         para.lineSpacing = font.pointSize * CGFloat(max(0, settings.lineSpacing - 1))
         para.paragraphSpacing = font.pointSize * 0.55
         let attrs: [NSAttributedString.Key: Any] = [

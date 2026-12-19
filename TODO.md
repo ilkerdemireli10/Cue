@@ -52,3 +52,5 @@ Goal: Cue stays free and open source; people who want to support it can.
 - [ ] iPhone: external display (USB-C monitor) mirror copy, like the Mac.
 - [ ] Script folders, cloud sync (iCloud) between Mac and iPhone.
 - [ ] Watch: complication / Smart Stack widget to jump straight into the remote.
+
+- [x] UI translated (tr, es, fr, de, ar, it, pt-BR) — ask a native speaker of each to skim it.

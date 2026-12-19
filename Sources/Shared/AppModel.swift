@@ -171,7 +171,7 @@ final class AppModel {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = Self.importTypes
-        panel.message = "Choose scripts to import (text, Word, RTF, PDF)"
+        panel.message = String(localized: "Choose scripts to import (text, Word, RTF, PDF)")
         guard panel.runModal() == .OK else { return }
         importURLs(panel.urls)
     }
@@ -219,8 +219,8 @@ final class AppModel {
 
     // MARK: Toast
 
-    func flash(_ text: String) {
-        toast = text
+    func flash(_ text: String.LocalizationValue) {
+        toast = String(localized: text)
         toastTask?.cancel()
         toastTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1.2))

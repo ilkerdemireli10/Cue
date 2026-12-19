@@ -1,0 +1,245 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "shouldTranslate": false
+    },
+    "CFBundleName": {
+      "shouldTranslate": false
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض Cue الكاميرا خلف النص ويسجّل فيديوهات لك أثناء القراءة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue zeigt deine Kamera hinter dem Skript und nimmt Videos auf, während du liest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue muestra tu cámara detrás del guion y graba vídeos de ti mientras lees."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue affiche votre caméra derrière le texte et filme des vidéos de vous pendant la lecture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue mostra la fotocamera dietro il copione e registra video di te mentre leggi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cue mostra a câmera atrás do roteiro e grava vídeos de você lendo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue, kamerayı metnin arkasında gösterir ve okurken videonu kaydeder."
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "shouldTranslate": false
+    },
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يربط Cue بين iPhone و Apple Watch و Mac على شبكتك المحلية ليتحكم أحدها في الملقّن على الآخر."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue verbindet iPhone, Apple Watch und Mac in deinem lokalen Netzwerk, damit ein Gerät den Prompter auf dem anderen steuern kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue conecta tu iPhone, Apple Watch y Mac en tu red local para que uno pueda controlar el teleprompter del otro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue relie votre iPhone, votre Apple Watch et votre Mac sur votre réseau local pour que l’un puisse contrôler le prompteur de l’autre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue collega iPhone, Apple Watch e Mac sulla tua rete locale così un dispositivo può controllare il prompter sull’altro."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cue conecta seu iPhone, Apple Watch e Mac na rede local para que um possa controlar o teleprompter do outro."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue, iPhone, Apple Watch ve Mac’ini yerel ağda birbirine bağlar; böylece biri diğerindeki prompter’ı denetleyebilir."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستمع Cue إلى صوتك ليتابع النص معك أثناء القراءة، ويسجّل الصوت مع الفيديوهات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue hört deine Stimme, damit das Skript beim Lesen mitläuft, und nimmt Ton für deine Videos auf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue escucha tu voz para que el guion te siga mientras lees, y graba el audio de tus vídeos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue écoute votre voix pour que le texte vous suive pendant la lecture, et enregistre le son de vos vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue ascolta la tua voce così il copione può seguirti mentre leggi, e registra l’audio dei tuoi video."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cue ouve sua voz para que o roteiro acompanhe a leitura e grava o áudio dos seus vídeos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue, okurken metnin seni takip edebilmesi için sesini dinler ve videolarına ses kaydeder."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ Cue الفيديوهات التي تسجّلها في مكتبة الصور."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue sichert deine aufgenommenen Videos in deiner Fotomediathek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue guarda los vídeos que grabas en tu fototeca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue enregistre les vidéos que vous filmez dans votre photothèque."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue salva i video che registri nella tua libreria foto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cue salva os vídeos que você grava na sua fototeca."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cue, kaydettiğin videoları fotoğraf arşivine kaydeder."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحوّل التمرير الصوتي كلامك إلى كلمات ليحافظ Cue على موضعك في النص."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Scrollen per Stimme wird deine Sprache in Wörter umgewandelt, damit Cue deine Stelle im Skript hält."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El desplazamiento por voz convierte lo que dices en palabras para que Cue no pierda tu posición en el guion."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le défilement vocal transforme votre voix en mots pour que Cue garde votre place dans le texte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scorrimento vocale trasforma la tua voce in parole così Cue può tenere il segno nel copione."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A rolagem por voz transforma sua fala em palavras para que o Cue saiba onde você está no roteiro."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesle kaydırma, konuşmanı kelimelere dönüştürür; böylece Cue metinde nerede kaldığını bilir."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

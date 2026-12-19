@@ -88,7 +88,7 @@ struct PrompterWindowView: View {
             engine.stop()
             model.camera.stop()
         }
-        .navigationTitle(model.prompterScript?.displayTitle ?? "Prompter")
+        .navigationTitle(model.prompterScript?.displayTitle ?? String(localized: "Prompter"))
     }
 
     private var emptyState: some View {
@@ -217,7 +217,8 @@ struct PrompterWindowView: View {
     private func changeSpeed(by d: Double) {
         let r = PrompterSettings.speedRange
         model.settings.speed = min(max(model.settings.speed + d, r.lowerBound), r.upperBound)
-        model.flash(String(format: "Speed %.1f", model.settings.speed))
+        let speed = String(format: "%.1f", model.settings.speed)
+        model.flash("Speed \(speed)")
     }
 
     private func changeFont(by d: Double) {

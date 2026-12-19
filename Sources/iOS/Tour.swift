@@ -52,29 +52,29 @@ enum TourStep: Equatable {
 
     var title: String {
         switch self {
-        case .play: "Start reading"
-        case .pause: "Pause any time"
-        case .faster: "Change the speed"
-        case .drag: "Move it by hand"
-        case .voice: "Let Cue follow your voice"
-        case .language: "Switch language"
-        case .camera: "Film yourself"
-        case .settings: "Make it yours"
-        case .done: "You're ready!"
+        case .play: String(localized: "Start reading")
+        case .pause: String(localized: "Pause any time")
+        case .faster: String(localized: "Change the speed")
+        case .drag: String(localized: "Move it by hand")
+        case .voice: String(localized: "Let Cue follow your voice")
+        case .language: String(localized: "Switch language")
+        case .camera: String(localized: "Film yourself")
+        case .settings: String(localized: "Make it yours")
+        case .done: String(localized: "You're ready!")
         }
     }
 
     func body(second: String?) -> String {
         switch self {
-        case .play: "Tap the play button. The text counts down, then scrolls up."
-        case .pause: "Tap it again to pause. You can also double-tap the text."
-        case .faster: "Tap plus (or slide towards the hare) to scroll faster. Minus slows it down."
-        case .drag: "Drag the text up or down with your finger to find your place."
-        case .voice: "Tap Voice. When you press play, Cue listens and moves along as you read."
-        case .language: "Reading in two languages? Tap here to switch to \(second ?? "your other language"). Cue keeps your place."
-        case .camera: "Tap the camera button to see yourself behind the text. The round record button then films you — with no watermark."
-        case .settings: "Tap Settings for text size, colours, mirroring and more, then close it. You can replay this tour from there."
-        case .done: "That's everything. Pick a script, tap Start, and read. Good luck!"
+        case .play: String(localized: "Tap the play button. The text counts down, then scrolls up.")
+        case .pause: String(localized: "Tap it again to pause. You can also double-tap the text.")
+        case .faster: String(localized: "Tap plus (or slide towards the hare) to scroll faster. Minus slows it down.")
+        case .drag: String(localized: "Drag the text up or down with your finger to find your place.")
+        case .voice: String(localized: "Tap Voice. When you press play, Cue listens and moves along as you read.")
+        case .language: String(localized: "Reading in two languages? Tap here to switch to \(second ?? String(localized: "your other language")). Cue keeps your place.")
+        case .camera: String(localized: "Tap the camera button to see yourself behind the text. The round record button then films you — with no watermark.")
+        case .settings: String(localized: "Tap Settings for text size, colours, mirroring and more, then close it. You can replay this tour from there.")
+        case .done: String(localized: "That's everything. Pick a script, tap Start, and read. Good luck!")
         }
     }
 
@@ -154,6 +154,8 @@ struct TourOverlay: View {
         let target = step.target.flatMap { anchors[$0] }.map { proxy[$0] }
         let hole = target?.insetBy(dx: -8, dy: -8)
         ZStack {
+          // Anchor rects are in left-to-right space; keep the drawing there so it isn't mirrored in Arabic.
+          ZStack {
             // Dim everything except the spotlight (non-interactive so taps reach the app).
             Path { p in
                 p.addRect(CGRect(origin: .zero, size: proxy.size))
@@ -171,6 +173,8 @@ struct TourOverlay: View {
                     .allowsHitTesting(false)
                 arrow(to: hole)
             }
+          }
+          .environment(\.layoutDirection, .leftToRight)
 
             card(step: step, targetMidY: hole?.midY)
         }

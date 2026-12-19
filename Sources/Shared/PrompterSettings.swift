@@ -34,18 +34,18 @@ struct ColorPreset: Identifiable {
     var id: String { name }
 
     static let all: [ColorPreset] = [
-        .init(name: "White on black", text: .white, background: .black),
-        .init(name: "Yellow on black", text: .yellow, background: .black),
-        .init(name: "Black on white", text: .black, background: .white),
-        .init(name: "Green on black", text: .green, background: .black),
-        .init(name: "Light blue on navy", text: .cyan, background: .navy),
+        .init(name: String(localized: "White on black"), text: .white, background: .black),
+        .init(name: String(localized: "Yellow on black"), text: .yellow, background: .black),
+        .init(name: String(localized: "Black on white"), text: .black, background: .white),
+        .init(name: String(localized: "Green on black"), text: .green, background: .black),
+        .init(name: String(localized: "Light blue on navy"), text: .cyan, background: .navy),
     ]
 }
 
 enum ScrollMode: String, Codable, CaseIterable, Identifiable {
     case scroll, voice
     var id: String { rawValue }
-    var label: String { self == .scroll ? "Scroll" : "Voice" }
+    var label: String { self == .scroll ? String(localized: "Scroll") : String(localized: "Voice") }
 }
 
 enum Typeface: String, Codable, CaseIterable, Identifiable {
@@ -53,10 +53,10 @@ enum Typeface: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .system: "System"
-        case .rounded: "Rounded"
-        case .serif: "Serif"
-        case .mono: "Monospaced"
+        case .system: String(localized: "System")
+        case .rounded: String(localized: "Rounded")
+        case .serif: String(localized: "Serif")
+        case .mono: String(localized: "Monospaced")
         }
     }
 }
@@ -64,7 +64,7 @@ enum Typeface: String, Codable, CaseIterable, Identifiable {
 enum TextAlign: String, Codable, CaseIterable, Identifiable {
     case left, center
     var id: String { rawValue }
-    var label: String { self == .left ? "Left" : "Center" }
+    var label: String { self == .left ? String(localized: "Left") : String(localized: "Center") }
 }
 
 /// iPhone Duo: how to use the fold when the phone stands half-open.
@@ -73,9 +73,9 @@ enum DuoSplit: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .auto: "When half-folded"
-        case .always: "Always at the fold"
-        case .never: "Never (full screen)"
+        case .auto: String(localized: "When half-folded")
+        case .always: String(localized: "Always at the fold")
+        case .never: String(localized: "Never (full screen)")
         }
     }
 }

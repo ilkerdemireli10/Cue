@@ -6,6 +6,7 @@ options:
     iOS: "17.0"
     watchOS: "10.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 
 settings:
   base:
@@ -24,8 +25,11 @@ targets:
       - path: Sources/Remote
       - path: Sources/Mac
       - path: Resources
+      - path: Localization
     settings:
       base:
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.demireli.cue
         PRODUCT_NAME: Cue
         GENERATE_INFOPLIST_FILE: YES
@@ -36,7 +40,7 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Cue listens to your voice so the script can follow along as you read, and records audio with your videos."
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Voice scroll turns your speech into words so Cue can keep your place in the script."
         INFOPLIST_KEY_NSCameraUsageDescription: "Cue shows your camera behind the script and records videos of you reading."
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Cue lets your iPhone and Apple Watch control the prompter on this Mac."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other."
         INFOPLIST_FILE: Config/Mac-Info.plist
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_ENTITLEMENTS: Config/Cue.entitlements
@@ -49,10 +53,13 @@ targets:
       - path: Sources/Remote
       - path: Sources/iOS
       - path: Resources
+      - path: Localization
     dependencies:
       - target: CueWatch
     settings:
       base:
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.demireli.cue
         PRODUCT_NAME: Cue
         GENERATE_INFOPLIST_FILE: YES
@@ -71,7 +78,7 @@ targets:
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Voice scroll turns your speech into words so Cue can keep your place in the script."
         INFOPLIST_KEY_NSCameraUsageDescription: "Cue shows your camera behind the script and records videos of you reading."
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Cue saves the videos you record to your photo library."
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Cue finds the Cue app on your Mac so this iPhone and your Apple Watch can control it."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Cue connects your iPhone, Apple Watch and Mac on your local network so one can control the prompter on the other."
         INFOPLIST_FILE: Config/iOS-Info.plist
 
   CueWatch:
@@ -81,8 +88,11 @@ targets:
       - path: Sources/Watch
       - path: Sources/Remote/RemoteProtocol.swift
       - path: WatchResources
+      - path: Localization
     settings:
       base:
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.demireli.cue.watchkitapp
         PRODUCT_NAME: Cue
         GENERATE_INFOPLIST_FILE: YES
