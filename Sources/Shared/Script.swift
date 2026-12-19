@@ -7,6 +7,12 @@ struct Script: Identifiable, Codable, Hashable {
     var createdAt = Date()
     var updatedAt = Date()
 
+    /// Nothing typed: no title and no text.
+    var isBlank: Bool {
+        title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     var wordCount: Int {
         body.split(whereSeparator: { $0.isWhitespace || $0.isNewline }).count
     }

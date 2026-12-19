@@ -101,6 +101,16 @@ struct LibraryScreen: View {
         if args.contains("-cueConnectMac") { showMacRemote = true }
         if args.contains("-cueSkipOnboarding") { model.hasOnboarded = true; onboarding = false }
         if let i = args.firstIndex(of: "-cueSetSecond"), i + 1 < args.count { model.settings.secondaryVoiceLocale = args[i + 1] }
+        // Test: tap + then Back without typing; the blank script should vanish.
+        if args.contains("-cueNewThenBack") {
+            let before = model.scripts.count
+            model.newScript()
+            let during = model.scripts.count
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                model.selection = nil
+                print("CUE-TEST blank: before \(before) during \(during) after \(model.scripts.count)")
+            }
+        }
         if args.contains("-cueTour") {
             model.hasOnboarded = true; onboarding = false
             model.tourRequested = true

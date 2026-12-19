@@ -12,7 +12,9 @@ import UIKit
 @Observable
 final class AppModel {
     var scripts: [Script] = []
-    var selection: Script.ID?
+    var selection: Script.ID? {
+        didSet { if oldValue != selection, let old = oldValue { discardIfBlank(old) } }
+    }
     private(set) var prompterScriptID: Script.ID?
     var settings: PrompterSettings {
         didSet {
@@ -128,6 +130,13 @@ final class AppModel {
         return s.id
     }
 
+    /// A new script left without typing anything is removed, so "+" then Back leaves no empty entry.
+    private func discardIfBlank(_ id: Script.ID) {
+        guard id != prompterScriptID, let s = script(id), s.isBlank else { return }
+        scripts.removeAll { $0.id == id }
+        scheduleSave()
+    }
+
     func update(_ id: Script.ID, title: String? = nil, body: String? = nil) {
         guard let i = scripts.firstIndex(where: { $0.id == id }) else { return }
         if let title { scripts[i].title = title }
@@ -139,7 +148,7 @@ final class AppModel {
 
     func duplicate(_ id: Script.ID) {
         guard let s = script(id) else { return }
-        newScript(title: s.displayTitle + " copy", body: s.body)
+        newScript(title: String(localized: "\(s.displayTitle) copy"), body: s.body)
     }
 
     func delete(_ ids: Set<Script.ID>) {
@@ -240,7 +249,8 @@ final class AppModel {
     private func loadScripts() {
         if let data = try? Data(contentsOf: scriptsURL),
            let list = try? JSONDecoder().decode([Script].self, from: data) {
-            scripts = list
+            scripts = list.filter { !$0.isBlank }   // tidy up any left from before
+            if scripts.count != list.count { writeScripts() }
         } else {
             scripts = [Script.sample]
             writeScripts()
