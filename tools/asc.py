@@ -61,17 +61,30 @@ def token() -> str:
     return f"{signing_input}.{b64url(der_to_raw(der))}"
 
 
-def call(method: str, path: str, body=None):
+def _call(method: str, path: str, body=None):
     url = path if path.startswith("http") else BASE + path
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("Authorization", f"Bearer {token()}")
     if data:
         req.add_header("Content-Type", "application/json")
+    for attempt in range(4):   # Apple's API sometimes never answers: time out and retry
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError:
+            raise
+        except (TimeoutError, urllib.error.URLError) as e:
+            if attempt == 3:
+                print(f"no answer from App Store Connect on {method} {path}: {e}", file=sys.stderr)
+                return None
+            time.sleep(3)
+
+
+def call(method: str, path: str, body=None):
     try:
-        with urllib.request.urlopen(req) as resp:
-            raw = resp.read()
-            return json.loads(raw) if raw else {}
+        return _call(method, path, body)
     except urllib.error.HTTPError as e:
         detail = e.read().decode()
         try:
