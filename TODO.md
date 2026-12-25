@@ -13,12 +13,12 @@ Goal: Cue stays free and open source; people who want to support it can.
 
 ## Release
 - [x] App Store name: **Cue by Demireli** (ASC app 6848945894, SKU cue-demireli, iOS + macOS, bundle com.demireli.cue).
-- [x] iPhone + Watch build 1 on TestFlight (Internal group, owner invited) — 12-17. Next builds: `tools/release.sh`.
+- [x] iPhone + Watch on TestFlight, Internal group. Latest: build 7 (12-25). Next builds: `tools/release.sh`.
 - [ ] Mac build to TestFlight (needs a Mac variant of release.sh: scheme Cue, platform macOS).
-- [ ] Publish the repo on GitHub (MIT).
+- [x] Repo public on GitHub (MIT): https://github.com/ilkerdemireli10/Cue
 - [x] Privacy policy written: PRIVACY.md, and docs/privacy.html for GitHub Pages.
 - [x] Published: https://ilkerdemireli10.github.io/Cue/privacy.html (GitHub Pages, /docs).
-- [ ] Paste that URL into App Store Connect › App Privacy.
+- [x] Privacy URL set in App Store Connect (app info).
 - [ ] Mac: notarised build + App Store build; iPhone/iPad + Watch: TestFlight first.
 - [ ] Screenshots incl. iPhone Duo half-folded layout and the Watch remote.
 
@@ -28,7 +28,7 @@ Goal: Cue stays free and open source; people who want to support it can.
       but mention speech recognition may use Apple's servers for some languages on Mac.
 - [ ] Mac: the new remote-control approval (Settings › Remote control, Allow prompt) was not tested on screen
       (display was locked during the 12-18 review) — try it once.
-- [ ] First git commit + push to GitHub (no commits yet).
+- [x] Committed + pushed (main).
 
 ## Test on real hardware (simulators can't)
 - [ ] iPhone: front-camera recording + voice scroll at the same time (shared audio session).
