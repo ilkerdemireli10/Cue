@@ -110,6 +110,29 @@ final class PeerLink: NSObject {
         }
     }
 
+    @ObservationIgnored private var approvalPending = false
+    @ObservationIgnored private var deniedUntil: [String: Date] = [:]
+
+    /// Host: one controller at a time, only with the owner's approval, one prompt at a time,
+    /// and a device that was just refused is ignored for a while so it can't flood the Mac with prompts.
+    fileprivate func invited(name: String, token: String, reply: @escaping (Bool, MCSession?) -> Void) {
+        let key = token.isEmpty ? name : token
+        guard role == .host, session.connectedPeers.isEmpty, !approvalPending, let approve,
+              (deniedUntil[key] ?? .distantPast) < Date() else {
+            reply(false, nil)
+            return
+        }
+        approvalPending = true
+        approve(name, token) { [weak self] allowed in
+            guard let self else { reply(false, nil); return }
+            self.approvalPending = false
+            if !allowed { self.deniedUntil[key] = Date().addingTimeInterval(30) }
+            // Someone else may have connected while the prompt was up.
+            let ok = allowed && self.session.connectedPeers.isEmpty
+            reply(ok, ok ? self.session : nil)
+        }
+    }
+
     fileprivate func peersChanged() {
         connectedName = session.connectedPeers.first?.displayName
         if connectedName == nil { lastState = nil }
@@ -142,15 +165,9 @@ extension PeerLink: MCNearbyServiceAdvertiserDelegate {
                                 withContext context: Data?, invitationHandler: @escaping (Bool, MCSession?) -> Void) {
         let name = peerID.displayName
         let token = context.flatMap { String(data: $0.prefix(64), encoding: .utf8) } ?? ""
-        MainActor.assumeIsolated {
-            // One controller at a time, and only with the owner's approval.
-            guard self.session.connectedPeers.isEmpty, let approve = self.approve else {
-                invitationHandler(false, nil)
-                return
-            }
-            approve(name, token) { allowed in
-                invitationHandler(allowed, allowed ? self.session : nil)
-            }
+        // MultipeerConnectivity calls this on its own queue, not the main thread.
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated { self.invited(name: name, token: token, reply: invitationHandler) }
         }
     }
 }

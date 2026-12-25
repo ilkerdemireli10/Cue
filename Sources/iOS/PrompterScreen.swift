@@ -16,6 +16,9 @@ struct PrompterScreen: View {
     /// Mode/camera/speed before the tour, put back when it ends.
     @State private var beforeTour: (mode: ScrollMode, camera: Bool, speed: Double)?
     @State private var settingsClosedCount = 0
+    /// The device's real safe area (Dynamic Island, notch, home indicator). The prompter draws edge to
+    /// edge, which zeroes the safe area for everything inside it, so it is read here first and applied by hand.
+    @State private var insets = EdgeInsets()
 
     var body: some View {
         GeometryReader { proxy in
@@ -38,8 +41,9 @@ struct PrompterScreen: View {
                 }
             }
         }
-        .background(Color.black)
         .ignoresSafeArea()
+        .onGeometryChange(for: EdgeInsets.self, of: { $0.safeAreaInsets }) { insets = $0 }
+        .background(Color.black.ignoresSafeArea())
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
         .sheet(isPresented: $showSettings, onDismiss: { settingsClosedCount += 1 }) {
@@ -80,7 +84,7 @@ struct PrompterScreen: View {
                     .padding(.horizontal, 10)
                     .padding(.bottom, 8)
             }
-            .safeAreaPadding(.all)
+            .padding(insets)
             .opacity(controlsVisible || tour != nil ? 1 : 0)
             .allowsHitTesting(controlsVisible || tour != nil)
             .animation(.easeInOut(duration: 0.25), value: controlsVisible)
@@ -96,6 +100,7 @@ struct PrompterScreen: View {
                 stage.frame(height: max(0, fold.minY))
                 Color.black.frame(height: fold.height)
                 ControlDeck(showSettings: $showSettings, onClose: close)
+                    .padding(EdgeInsets(top: 0, leading: insets.leading, bottom: insets.bottom, trailing: insets.trailing))
                     .frame(maxHeight: .infinity)
             }
         } else {
@@ -104,6 +109,7 @@ struct PrompterScreen: View {
                 stage.frame(width: max(0, fold.minX))
                 Color.black.frame(width: fold.width)
                 ControlDeck(showSettings: $showSettings, onClose: close)
+                    .padding(EdgeInsets(top: insets.top, leading: 0, bottom: insets.bottom, trailing: insets.trailing))
                     .frame(maxWidth: .infinity)
             }
         }
@@ -189,7 +195,8 @@ struct PrompterScreen: View {
                 }
                 Spacer()
             }
-            .padding(.top, 60)
+            // Below the top bar (40 pt buttons) and the Dynamic Island / notch.
+            .padding(.top, insets.top + 48)
             .allowsHitTesting(false)
         }
     }
